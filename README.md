@@ -87,8 +87,9 @@ t=2000 ms, mode=1
 
 ## 状态与局限
 
+- 背景：作者在校期间用实物开发板完成过 STM32 课程实验（LED、按键、定时器、蜂鸣器），已在开发板上验证通过。本仓库是在此基础上用寄存器级裸机方式重写的扩展版（加入 EXTI0 中断、SysTick 1ms 时基、USART1 日志）。
 - **本地 `arm-none-eabi-gcc` 编译通过**（text 840 字节，无警告），并检查了向量表地址（Reset_Handler / SysTick_Handler / EXTI0_IRQHandler 均指向正确位置）。
-- **尚未在实板或 Wokwi 仿真中运行验证**（本仓库只完成了编译与静态检查）。如果你在 Wokwi 里跑通，欢迎提 issue/PR。
+- **本仓库这版代码尚未在实板或 Wokwi 仿真中运行验证**（只完成了编译与静态检查）。如果你在 Wokwi 里跑通，欢迎提 issue/PR。
 - 时钟使用复位默认的 HSI 8 MHz，未配置 PLL；`USART1->BRR = 0x45` 对应约 115200 波特率。
 - 按键消抖比较粗略（30 ms 时间窗），只适用于实验；不是生产级实现。
 - 未使用 TIM2/TIM3 等通用定时器，时基来自 Cortex-M3 内核的 SysTick。
