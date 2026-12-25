@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Zhang Qi",
+  "title": "STM32F103 Button LED + USART",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "bluepill",
+      "top": 100,
+      "left": 100,
+      "rotate": 0
+    },
+    {
+      "type": "pushbutton",
+      "id": "btn",
+      "top": 120,
+      "left": 260,
+      "rotate": 0
+    },
+    {
+      "type": "led",
+      "id": "led1",
+      "top": 140,
+      "left": 260,
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-usb-uart",
+      "id": "uart_bridge",
+      "top": 120,
+      "left": 360,
+      "rotate": 0
+    }
+  ],
+  "connections": [
+    [ "btn:R", "bluepill:GND.2" ],
+    [ "btn:L", "bluepill:A0" ],
+    [ "led1:A", "bluepill:C13" ],
+    [ "led1:C", "bluepill:GND.2" ],
+    [ "uart_bridge:TX", "bluepill:A10" ],
+    [ "uart_bridge:RX", "bluepill:A9" ],
+    [ "uart_bridge:GND", "bluepill:GND.2" ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "crlf"
+  }
+}
